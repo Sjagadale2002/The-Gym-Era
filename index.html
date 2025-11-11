@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gym Era Relaunch — High-Performance Fitness Studio</title>
+  <meta name="description" content="Gym Era — premium fitness studio. Join now for high-intensity training, tailored nutrition, and elite results." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* VARIABLES & RESET */
+    :root{
+      --bg:#121217; /* Darker, modern background */
+      --card:#1a1a21; /* Slightly lighter card background */
+      --muted:#b0b0bb;
+      --accent:#00e5ff; /* Electric Blue accent (High-Energy) */
+      --accent-dark:#00b8e6;
+      --glass: rgba(255, 255, 255, 0.08);
+      --radius:8px;
+      --max-width:1100px;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      scroll-behavior:smooth;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      background:var(--bg) url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 0 10 L 10 0" stroke="%232b2b3a" stroke-width="0.3" /></pattern></defs><rect width="100%" height="100%" fill="url(%23g)"/></svg>') repeat;
+      color:#f0f0f5;
+      margin:0;
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 24px}
+    button, input, textarea, select{font-family:inherit;font-size:inherit;color:inherit}
+
+    /* UTILITIES */
+    .pill{display:inline-block;padding:5px 10px;border-radius:20px;background:var(--accent);color:var(--bg);font-weight:700;font-size:12px;letter-spacing:1px}
+    .muted{color:var(--muted)}
+    .btn{padding:14px 22px;border-radius:var(--radius);font-weight:700;border:0;cursor:pointer;transition:transform 0.2s, background 0.2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:var(--accent);color:var(--bg)}
+    .btn.primary:hover{background:var(--accent-dark)}
+    .btn.ghost{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+    .btn.ghost:hover{background:rgba(0, 229, 255, 0.1);color:#fff}
+    .card{background:var(--card);padding:24px;border-radius:var(--radius);box-shadow: 0 4px 16px rgba(0,0,0,0.3);border:1px solid rgba(255, 255, 255, 0.06);}
+
+    /* HEADER & NAV */
+    header{position:sticky;top:0;z-index:100;background:rgba(18, 18, 23, 0.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255, 255, 255, 0.05);}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{width:40px;height:40px;border-radius:var(--radius);background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--bg)}
+    nav ul{display:flex;gap:20px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{padding:6px 10px;font-weight:700;color:var(--muted);transition:color 0.2s}
+    nav a:hover{color:#fff}
+    nav a.cta{background:var(--accent);color:var(--bg);padding:8px 16px;border-radius:var(--radius)}
+    nav a.cta:hover{color:var(--bg)}
+    .hamburger{display:none;background:none;border:0;color:var(--accent);font-size:24px;cursor:pointer}
+
+    /* HERO */
+    .hero{min-height:80vh;display:flex;align-items:center;padding:80px 0}
+    .hero-content{max-width:600px}
+    .hero-content h1{font-size:clamp(32px, 7vw, 64px);margin:10px 0;line-height:1.1;font-weight:900}
+    .hero-content h1 span{color:var(--accent)}
+    .lead{color:var(--muted);font-size:18px;margin:20px 0 30px}
+    .hero-cta{display:flex;gap:16px;align-items:center}
+
+    .stats-container{display:flex;gap:30px;margin-top:40px}
+    .stat strong{display:block;font-size:28px;font-weight:900;color:var(--accent)}
+    .stat span{font-size:14px;color:var(--muted)}
+    
+    /* SECTION STYLING */
+    section{padding:80px 0;}
+    .section-title{text-align:center;margin-bottom:50px}
+    .section-title h2{font-size:clamp(24px, 5vw, 40px);margin:0 0 10px;font-weight:900}
+    .section-title p{color:var(--accent);font-weight:700;letter-spacing:1px}
+
+    /* TRAINERS & PLANS */
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:24px}
+    .trainer{text-align:center;padding:20px;border-radius:var(--radius);background:var(--card);box-shadow:0 0 20px rgba(0,0,0,0.2)}
+    .trainer img{width:150px;height:150px;border-radius:50%;object-fit:cover;margin-bottom:15px;border:5px solid var(--accent)}
+    .trainer h4{margin:5px 0;color:#fff}
+    .trainer p{font-size:14px;color:var(--muted)}
+    
+    .plan{background:var(--card);padding:30px;border-radius:var(--radius);border:2px solid transparent;transition:border-color 0.3s}
+    .plan:hover{border-color:var(--accent)}
+    .plan-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .plan-header .title{font-weight:900;font-size:20px}
+    .plan .price{font-size:36px;font-weight:900;color:var(--accent)}
+    .plan ul{list-style:none;padding:0;margin:15px 0 20px}
+    .plan li{color:var(--muted);margin-bottom:10px;display:flex;align-items:center}
+    .plan li::before{content:"\2713";color:var(--accent);margin-right:10px;font-weight:bold}
+    
+    /* DIET */
+    .diet-content{display:flex;gap:40px;align-items:flex-start}
+    .mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+    .mini-card{background:var(--glass);padding:15px;border-radius:var(--radius);text-align:center;font-weight:700;border:1px solid rgba(255, 255, 255, 0.05);}
+    .mini-card:nth-child(even){border-left:5px solid var(--accent-dark)}
+
+    /* TESTIMONIALS */
+    .testi-grid{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+    .testi-card{flex:1;min-width:300px;background:var(--card);padding:25px;border-radius:var(--radius)}
+    .testi-card p{font-style:italic;color:#fff}
+    .testi-info{display:flex;align-items:center;margin-top:15px}
+    .testi-avatar{width:50px;height:50px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--bg);margin-right:15px;font-size:20px}
+    .testi-name strong{display:block;color:var(--accent)}
+    .testi-name span{font-size:12px;color:var(--muted)}
+
+    /* GALLERY */
+/* GALLERY - ENHANCED */
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); /* Better responsive grid */
+    gap:15px; /* Increased gap */
+}
+.gallery-grid img{
+    width:100%;
+    height:250px; /* Increased height for impact */
+    object-fit:cover;
+    border-radius:var(--radius);
+    transition: all 0.4s ease-in-out; /* Smoother transition for all effects */
+    cursor:pointer;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5); /* Subtle initial shadow */
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Border to define edges */
+}
+.gallery-grid img:hover{
+    transform: scale(1.05); /* More noticeable zoom */
+    opacity: 1; 
+    /* Electric Blue Glow Effect */
+    box-shadow: 0 0 10px rgba(0,0,0,0.5), 0 0 20px var(--accent); 
+}
+    /* CONTACT & JOIN */
+    form .field{display:flex;flex-direction:column;margin-bottom:15px}
+    label{margin-bottom:5px;font-weight:700;color:var(--muted)}
+    input,textarea,select{background:var(--bg);border:1px solid rgba(255,255,255,0.1);padding:14px;border-radius:var(--radius);color:inherit;outline:none;transition:border-color 0.2s}
+    input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+    textarea{resize:vertical}
+    .contact-grid{display:grid;grid-template-columns:1fr 400px;gap:30px}
+    .map-container{border-radius:var(--radius);overflow:hidden;border:2px solid var(--accent)}
+    .map-container iframe{display:block}
+    
+    .join-grid{display:grid;grid-template-columns:1fr 400px;gap:30px}
+
+    /* FOOTER */
+    footer{padding:40px 0;color:var(--muted);border-top:1px solid rgba(255, 255, 255, 0.05);text-align:center}
+    .social-links{margin-top:10px;font-weight:700;letter-spacing:1px}
+    .social-links a{margin:0 10px;color:var(--accent);transition:color 0.2s}
+    .social-links a:hover{color:#fff}
+
+    /* RESPONSIVE */
+    @media (max-width:1050px){
+      .contact-grid, .join-grid{grid-template-columns:1fr}
+      .diet-content{flex-direction:column}
+      .mini-grid{grid-template-columns:repeat(4,1fr)}
+    }
+    @media (max-width:768px){
+      nav ul{display:none}
+      .hamburger{display:block}
+      .hero{min-height:auto;padding:60px 0}
+      .stats-container{flex-wrap:wrap;justify-content:center}
+      .hero-cta{flex-direction:column;gap:10px}
+      .btn{width:100%}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+      .mini-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:480px){
+      .gallery-grid{grid-template-columns:1fr}
+      .mini-grid{grid-template-columns:1fr}
+    }
+
+    /* Mobile nav panel */
+    .mobile-panel{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;z-index:200;backdrop-filter:blur(8px)}
+    .mobile-panel .menu{width:80%;max-width:300px;background:var(--bg);height:100%;padding:25px;box-shadow:4px 0 10px rgba(0,0,0,0.5)}
+    .mobile-panel.show{display:block}
+    .mobile-panel nav a.cta{margin-top:10px;display:block;text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <img src="assets/logo gym.ico" alt="Gym Era Logo" class="logo-img"  
+style="width:50px;height:40px;border-radius:20px;object-fit:cover; filter:drop-shadow(0 0 3px rgba(212,175,55,0.4));">
+        <div>
+          <div style="font-weight:900;letter-spacing:1px">GYM ERA</div>
+          <div style="font-size:12px;color:var(--accent)">E L I T E</div>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+          <li><a href="#plans">Plans</a></li>
+          <li><a href="#diet">Diet</a></li>
+          <li><a href="mailto:thegymera2024@gmail.com">Contact</a></li>
+          <li><a class="cta" href="#join">JOIN NOW</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" aria-label="open menu" onclick="toggleMobile()">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <span class="pill">LEVEL UP: FREE ELITE WEEK</span>
+        <h1>Unleash Your Potential<br>At <span>Gym Era</span>.</h1>
+        <p class="lead">Forget plateaus. We combine cutting-edge equipment, high-performance coaching, and personalized nutrition to guarantee your transformation.</p>
+        <div class="hero-cta">
+          <button class="btn primary" onclick="document.getElementById('join').scrollIntoView()">Start Elite Trial</button>
+          <button class="btn ghost" onclick="document.getElementById('plans').scrollIntoView()">View Plans</button>
+        </div>
+        <div class="stats-container">
+          <div class="stat"><strong>24/7</strong><span>Full Access</span></div>
+          <div class="stat"><strong>50+</strong><span>Classes Weekly</span></div>
+          <div class="stat"><strong><span style="color:var(--accent)">98%</span></strong><span>Success Rate</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">
+        <p>OUR MISSION</p>
+        <h2>The Gym Era Difference</h2>
+      </div>
+      <div style="display:flex;gap:30px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:300px">
+          <p class="muted">Gym Era is more than a gym; it's a performance lab. We focus on a holistic approach that integrates **strength, endurance, and recovery** within a modern, non-intimidating environment. We are dedicated to providing the tools and expert guidance for both beginners and seasoned athletes to crush their goals.</p>
+          <ul style="margin-top:20px;list-style:none;padding:0">
+            <li class="muted" style="margin-bottom:8px;display:flex;align-items:center;"><span style="color:var(--accent);margin-right:10px;font-size:20px;">⚡</span>State-of-the-art conditioning equipment</li>
+            <li class="muted" style="margin-bottom:8px;display:flex;align-items:center;"><span style="color:var(--accent);margin-right:10px;font-size:20px;">⚡</span>Advanced biometric progress tracking</li>
+            <li class="muted" style="margin-bottom:8px;display:flex;align-items:center;"><span style="color:var(--accent);margin-right:10px;font-size:20px;">⚡</span>Flexible, no-contract membership options</li>
+          </ul>
+        </div>
+        <div style="flex:1;min-width:300px">
+            <div class="card">
+              <div style="font-weight:900;font-size:24px;color:var(--accent)">24/7 Access</div>
+              <div class="muted" style="margin-top:10px">Train on your schedule. We never close.</div>
+              <hr style="border-color:rgba(255,255,255,0.08);margin:15px 0">
+              <div style="font-size:14px;color:var(--muted)">Visit Address:<br><a href="https://maps.app.goo.gl/RwGCABpvouz1XH116" target="_blank" style="color:var(--accent);font-weight:700">See on Map (Your Location Here)</a></div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trainers">
+      <div class="section-title">
+        <p>OUR ELITE TEAM</p>
+        <h2>Meet The Coaches</h2>
+      </div>
+      <div class="grid-3">
+        <div class="trainer">
+          <img src="assets/rohit.png" alt="Rohit Thokal">
+          <h4>Rohit Thokal</h4>
+          <p style="color:var(--accent)">Strength & Hypertrophy Coach</p>
+          <p class="muted">Specialist in Olympic Lifts and tailored muscle-building plans.</p>
+        </div>
+        <div class="trainer">
+          <img src="assets/om.png" alt="Om Dande">
+          <h4>Om Dande</h4>
+          <p style="color:var(--accent)">Endurance & Cardio Specialist</p>
+          <p class="muted">Expert in high-intensity interval training (HIIT) and marathon prep.</p>
+        </div>
+        <div class="trainer">
+          <img src="assets/Kumar.png" alt="Bhimashankar Birajdar">
+          <h4>Bhimashankar Birajdar</h4>
+          <p style="color:var(--accent)">Nutrition & Body Recomposition</p>
+          <p class="muted">Certified nutritionist focused on sustainable fat loss and performance diet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="section-title">
+        <p>CHOOSE YOUR PATH</p>
+        <h2>Membership Plans</h2>
+      </div>
+      <div class="grid-3">
+        <div class="plan">
+          <div class="plan-header">
+            <div class="title">Basic Access</div>
+            <div class="pill">Value</div>
+          </div>
+          <div class="price">₹999<span style="font-size:18px;font-weight:500;color:var(--muted)">/mo</span></div>
+          <p class="muted" style="font-size:14px;margin-top:5px">Essential gym access for the independent trainee.</p>
+          <ul>
+            <li>24/7 Full Facility Access</li>
+            <li>5 Group Classes / Month</li>
+            <li>Digital Workout Library</li>
+          </ul>
+          <button class="btn primary" style="width:100%">Choose Basic</button>
+        </div>
+        <div class="plan" style="border-color:var(--accent)">
+          <div class="plan-header">
+            <div class="title">Performance Pro</div>
+            <div class="pill" style="background:#f0c000;color:var(--bg)">POPULAR</div>
+          </div>
+          <div class="price">₹2,499<span style="font-size:18px;font-weight:500;color:var(--muted)">/mo</span></div>
+          <p class="muted" style="font-size:14px;margin-top:5px">Includes premium coaching and unlimited classes.</p>
+          <ul>
+            <li>Unlimited Classes</li>
+            <li>2 PT Sessions / Month</li>
+            <li>Initial Nutrition Consultation</li>
+          </ul>
+          <button class="btn ghost" style="width:100%">Choose Pro</button>
+        </div>
+        <div class="plan">
+          <div class="plan-header">
+            <div class="title">Elite Coaching</div>
+            <div class="pill">BEST VALUE</div>
+          </div>
+          <div class="price">₹5,999<span style="font-size:18px;font-weight:500;color:var(--muted)">/mo</span></div>
+          <p class="muted" style="font-size:14px;margin-top:5px">Total personalized transformation with daily support.</p>
+          <ul>
+            <li>Daily Personalized Programming</li>
+            <li>Unlimited 1-on-1 PT Sessions</li>
+            <li>Full Custom Diet Plan & Check-ins</li>
+          </ul>
+          <button class="btn primary" style="width:100%">Choose Elite</button>
+        </div>
+      </div>
+    </section>
+    
+    <section id="diet">
+      <div class="section-title">
+        <p>THE FUEL</p>
+        <h2>Precision Diet & Nutrition</h2>
+      </div>
+      <div class="diet-content">
+        <div style="flex:2">
+          <p class="muted">A great body is built in the kitchen. Our certified nutritionists don't just give you a list; they create a **sustainable, science-backed lifestyle plan** tailored to your metabolism, goals, and food preferences. We cover:</p>
+          <ul style="list-style:disc;margin-left:20px;color:var(--muted)">
+            <li>Customized macro and calorie targets</li>
+            <li>Weekly meal prep guides and recipes</li>
+            <li>Supplementation guidance</li>
+            <li>Ongoing progress review and adjustments</li>
+          </ul>
+        </div>
+        <div style="flex:1">
+          <div class="mini-grid">
+            <div class="mini-card">High Protein</div>
+            <div class="mini-card">Low Carb</div>
+            <div class="mini-card">Vegan Prep</div>
+            <div class="mini-card">Keto Focus</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="section-title">
+        <p>PROOF OF CONCEPT</p>
+        <h2>Real Member Transformations</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <p>"The Pro plan was a game-changer. The trainers pushed me safely, and the nutrition guidance was practical. I hit my weight loss goal faster than I thought possible."</p>
+          <div class="testi-info">
+            <div class="testi-avatar">S</div>
+            <div class="testi-name">
+              <strong>Sunita T.</strong>
+              <span>Lost 8kg in 3 months</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <p>"Finally a gym that focuses on performance, not just looks. The equipment is top-tier and the Elite coach's program helped me add 25kg to my main lifts. Highly recommend."</p>
+          <div class="testi-info">
+            <div class="testi-avatar">R</div>
+            <div class="testi-name">
+              <strong>Rohit B.</strong>
+              <span>25kg Lift Increase</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-title">
+        <p>THE SPACE</p>
+        <h2>Facility Gallery</h2>
+      </div>
+      <div class="gallery-grid">
+        <img src="assets/Dumbells.png" alt="Free Weights Area">
+        <img src="assets/Yoga.png" alt="Yoga Classes">
+        <img src="assets/Diet.png" alt="Diet and Nutrtion">
+        <img src="assets/girls.png" alt="Girls power">
+        <img src="assets/wall.png" alt="Girls power">
+        <img src="assets/Power.png" alt="Girls power">
+        <img src="assets/System.png" alt="Girls power">
+        <img src="assets/Competition.png" alt="Girls power">
+      </div>
+    </section>
+
+<section id="contact">
+  <div class="section-title">
+    <p>GET IN TOUCH</p>
+    <h2>Contact Us</h2>
+  </div>
+  <div class="contact-grid">
+    <form id="contactForm" onsubmit="sendWhatsAppMessage(event)" class="card">
+      <div class="field">
+        <label>Name</label>
+        <input type="text" id="waName" required>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="waEmail" required>
+      </div>
+      <div class="field">
+        <label>Message</label>
+        <textarea id="waMessage" rows="5" required></textarea>
+      </div>
+      
+      <button class="btn primary" type="submit" style="width:100%">Chat via WhatsApp</button>
+    </form>
+    
+    <div class="card">
+      <div style="font-weight:900;font-size:20px;margin-bottom:10px">Find Us</div>
+      <p class="muted" style="font-size:14px">We are located in the city center, easily accessible via all transport links.</p>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.923181512301!2d73.94189217496205!3d18.48713848259991!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2e9fcf4c100ed%3A0xa10cae0e3ee0ebba!2sThe%20Gym%20Era!5e0!3m2!1sen!2sin!4v1762855237138!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section id="join">
+      <div class="section-title">
+        <p>YOUR NEXT MOVE</p>
+        <h2>Start Your Trial Now</h2>
+      </div>
+      <div class="join-grid">
+        <div class="card" style="background:#20202a;">
+          <h3 style="margin-top:0;color:var(--accent)">1-Week Elite Trial</h3>
+          <p class="muted">Experience Gym Era with no commitment. Fill out the form below to request your free week. We'll contact you within 24 hours to schedule your start date.</p>
+        <form id="joinForm" onsubmit="sendTrialWhatsApp(event)">
+             <div class="field"><label>Full Name</label><input id="joinName" type="text" required></div>
+            <div class="field"><label>Phone Number</label><input id="joinPhone" type="tel" required></div>
+            <div class="field"><label>Preferred Plan</label>
+              <select id="joinPlan">
+                <option>Basic</option>
+                <option selected>Pro (Trial Recommended)</option>
+                <option>Elite</option>
+              </select>
+            </div>
+            <button class="btn primary" type="submit" style="width:100%">Chat to Claim Trial</button>
+          </form>
+        </div>
+        <div style="padding:20px;border-left:5px solid var(--accent);background:var(--card);border-radius:var(--radius)">
+          <div style="font-weight:900;font-size:20px;color:var(--accent)">Got Questions?</div>
+          <p class="muted">If you are unsure which plan is right for you, contact our membership advisors today or book a free facility tour.</p>
+          <ul style="list-style:none;padding:0;margin-top:15px">
+            <li class="muted" style="margin-bottom:8px">📧 <a href="mailto:thegymera2024@gmail.com" style="color:var(--muted)">thegymera2024@gmail.com</a></li>
+            <li class="muted">📞 <a href="tel:+918999854521" style="color:var(--muted)">+91 8999854521</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="font-weight:900;font-size:18px;color:#fff">GYM ERA</div>
+      <div class="muted" style="font-size:12px;margin-top:5px">E L I T E F I T N E S S</div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/the_gym_era/?hl=en">INSTAGRAM</a> • <a href="#">FACEBOOK</a> • <a href="#">LINKEDIN</a>
+      </div>
+      <div class="muted" style="font-size:12px;margin-top:10px">© 2025 Gym Era — All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <div id="mobilePanel" class="mobile-panel" onclick="toggleMobile()">
+    <div class="menu" onclick="event.stopPropagation()">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+        <img src="assets/logo gym.ico" alt="Gym Era Logo" class="logo-img"  
+style="width:50px;height:40px;border-radius:20px;object-fit:cover; filter:drop-shadow(0 0 3px rgba(212,175,55,0.4));">
+        <div>
+          <div style="font-weight:900">GYM ERA</div>
+          <div style="font-size:12px;color:var(--accent)">E L I T E</div>
+        </div>
+      </div>
+      <nav>
+        <ul style="display:flex;flex-direction:column;gap:15px">
+          <li><a href="#about" onclick="toggleMobile()">About</a></li>
+          <li><a href="#trainers" onclick="toggleMobile()">Trainers</a></li>
+          <li><a href="#plans" onclick="toggleMobile()">Plans</a></li>
+          <li><a href="#diet" onclick="toggleMobile()">Diet</a></li>
+          <li><a href="mailto:thegymera2024@gmail.com" onclick="toggleMobile()">Contact</a></li>
+          <li><a class="cta" href="#join" onclick="toggleMobile()">JOIN NOW</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobile(){
+      const p = document.getElementById('mobilePanel');
+      p.classList.toggle('show');
+    }
+
+    function sendWhatsAppMessage(e) {
+  e.preventDefault(); // Stop the form from submitting normally
+
+  // 1. Get the values from the form fields using the new IDs
+  const name = document.getElementById('waName').value;
+  const email = document.getElementById('waEmail').value;
+  const message = document.getElementById('waMessage').value;
+  
+  // 2. Define your WhatsApp phone number (use country code but no '+' or spaces)
+  const phoneNumber = '918999854521'; // IMPORTANT: Replace with your actual Gym Era WhatsApp number
+
+  // 3. Construct the pre-filled message (using URL encoding)
+  const waText = encodeURIComponent(
+    `New Inquiry in GYM ERA please give me Information about the gym!\n` +
+    `Name: ${name}\n` +
+    `Email: ${email}\n\n` +
+    `Message: ${message}`
+  );
+
+  // 4. Create the WhatsApp URL and open it in a new tab
+  const waLink = `https://wa.me/${phoneNumber}?text=${waText}`;
+  window.open(waLink, '_blank');
+  
+  // Optional: Clear the form after redirection
+  document.getElementById('contactForm').reset();
+}
+    // 5. REMOVED: Deleted submitContact(e) function.
+    // 6. REMOVED: Deleted submitJoin(e) function.
+    // The forms now submit directly to Formspree.
+
+    // Intersection animation (slightly modified from yours for this design)
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting) en.target.style.opacity=1,en.target.style.transform='translateY(0)'
+      })
+    },{threshold:0.1});
+    document.querySelectorAll('section').forEach(s=>{
+      s.style.opacity=0;
+      s.style.transform='translateY(20px)';
+      s.style.transition='all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)'; /* Smoother animation */
+      io.observe(s)
+    });
+
+  </script>
+</body>
+</html>
